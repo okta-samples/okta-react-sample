@@ -3,11 +3,11 @@ import { cleanup, render, screen } from '@testing-library/react'
 
 import Home from '../Home.jsx'
 
-describe('Home', () => {
-  vi.mock('@okta/okta-react', () => ({
-    useOktaAuth: () => ({authState: {isAuthenticated: false}, oktaAuth: {}})
-  }))
+vi.mock('@okta/okta-react', () => ({
+  useOktaAuth: () => ({authState: {isAuthenticated: false}, oktaAuth: {}})
+}))
 
+describe('Home', () => {
   afterEach(() => {
     cleanup();
   })
